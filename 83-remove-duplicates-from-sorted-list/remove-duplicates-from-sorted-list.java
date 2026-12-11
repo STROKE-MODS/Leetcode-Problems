@@ -16,17 +16,19 @@ class Solution {
         }
         else
         {
-          ListNode temp = head;
-          while(temp!=null && temp.next!=null)
-          {
+         ListNode temp = head;
+         while(temp.next!=null)
+         {
             if(temp.val==temp.next.val)
             {
-                temp.next= temp.next.next;
-                continue;
+                temp.next = temp.next.next;
             }
-            temp = temp.next;
-          }
-          return head;
+            else
+            {
+                temp= temp.next;
+            }
+         }
         }
+        return head;
     }
 }
