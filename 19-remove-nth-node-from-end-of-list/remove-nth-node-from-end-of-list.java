@@ -10,24 +10,10 @@
  */
 class Solution {
     public ListNode removeNthFromEnd(ListNode head, int n) {
-        if(head==null || head.next==null)
-        {
-            if(n==1)
-            {
-                return null;
-            }
-            else
-            {
-                return head;
-            }
-        }
-        else
-        {
-
-        ListNode dummy  = new ListNode(5);
+        ListNode dummy = new ListNode(10);
         dummy.next = head;
         ListNode slow = dummy;
-        ListNode fast =  dummy;
+        ListNode fast = dummy;
         for(int i=0;i<n;i++)
         {
             fast = fast.next;
@@ -35,10 +21,9 @@ class Solution {
         while(fast.next!=null)
         {
             slow = slow.next;
-            fast =  fast.next;
+            fast = fast.next;
         }
         slow.next = slow.next.next;
         return dummy.next;
-        }
     }
 }
