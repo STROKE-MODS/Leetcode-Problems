@@ -16,17 +16,16 @@ class Solution {
     }       
     else
     {
-        ListNode prev = null;
-        ListNode current = head;
-        ListNode nxt = null;
-        while(current!=null)
-        {
-            nxt = current.next;
-            current.next = prev;
-            prev = current;
-            current = nxt;
-        }
-        return prev;
+       ListNode current = head;
+       ListNode prev = null;
+       while(current!=null)
+       {
+        ListNode nextNode = current.next;
+        current.next = prev;
+        prev = current;
+        current = nextNode;
+       }
+       return prev;
     }
 }
 }
