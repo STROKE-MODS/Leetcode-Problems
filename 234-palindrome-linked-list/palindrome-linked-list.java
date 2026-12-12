@@ -10,46 +10,40 @@
  */
 class Solution {
     public boolean isPalindrome(ListNode head) {
-        if(head==null)
-        {
-            return false;
-        }
-        else if(head.next==null)
+        if(head==null || head.next==null)
         {
             return true;
         }
         else
         {
-
-        
-        ListNode fast = head;
-        ListNode slow = head;
-        while(fast!=null && fast.next!=null)
-        {
-            slow = slow.next;
-            fast = fast.next.next;
-        }
-        ListNode prev = null;
-        ListNode current = slow;
-        while(current!=null)
-        {
-            ListNode next_node = current.next;
-            current.next = prev;
-            prev = current;
-            current = next_node;
-        }
-        ListNode left = head;
-        ListNode right = prev;
-        while(right!=null)
-        {
-            if(left.val!=right.val)
+            ListNode slow = head;
+            ListNode fast = head;
+            while(fast!=null && fast.next!=null)
             {
-                return false;
+                slow = slow.next;
+                fast = fast.next.next;
             }
-            left =left.next;
-            right = right.next;
+            ListNode prev = null;
+            ListNode current = slow;
+            while(current!=null)
+            {
+                ListNode nextNode = current.next;
+                current.next= prev;
+                prev = current;
+                current = nextNode;
+            }
+            ListNode tempF = head;
+            while(prev!=null)
+            {
+                if(tempF.val!=prev.val)
+                {
+                    return false;
+                }
+                tempF = tempF.next;
+                prev = prev.next;
+            }
+            return true;
         }
-        return true;
-        }
+        
     }
 }
