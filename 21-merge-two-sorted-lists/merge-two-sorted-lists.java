@@ -12,49 +12,48 @@ class Solution {
     public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
         if(list1==null)
         {
+            if(list2==null)
+            return list1;
+            else
             return list2;
         }
-        else if(list2 == null)
+        else if(list2==null)
         {
+            if(list1==null)
+            return list2;
+            else
             return list1;
-        }
-        else 
-        {
-
-       ListNode head;
-       if(list1.val<list2.val)
-       {
-        head = list1;
-        list1 = list1.next;
-       }
-       else if(list1.val>list2.val)
-       {
-        head = list2;
-        list2 = list2.next;
-       }
-       else
-       {
-        head = list1;
-        list1 = list1.next;
-       }
-       ListNode tail = head;
-       while(list1!=null && list2!=null)
-       {
-        if(list1.val>list2.val)
-        {
-            tail.next = list2;
-            list2 = list2.next;
-            tail = tail.next;
         }
         else
         {
-            tail.next = list1;
-            list1 = list1.next;
-            tail = tail.next;
-        }
-       }
-       tail.next = (list1==null)?list2:list1;
-       return head;
+            ListNode temp1 = list1;
+            ListNode temp2 = list2;
+            ListNode dummy = new ListNode(10);
+            ListNode td = dummy;
+            while(temp1!=null && temp2!=null)
+            {
+                if(temp1.val>=temp2.val)
+                {
+                    td.next = temp2;
+                    td = td.next;
+                    temp2 = temp2.next;
+                }
+                else if(temp2.val>temp1.val)
+                {
+                    td.next = temp1;
+                    td = td.next;
+                    temp1 = temp1.next;
+                }
+            }
+            if(temp1==null && temp2!=null)
+            {
+                td.next = temp2;
+            }
+            else if(temp2==null && temp1!=null)
+            {
+                td.next = temp1;
+            }
+            return dummy.next;
         }
     }
 }
